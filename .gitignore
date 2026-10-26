@@ -1,0 +1,18 @@
+# Local server leftovers
+server.log
+server-running.txt
+
+# Local portable tooling (not needed by collaborators)
+.tools/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Temp extracts
+data/_xlsx_tmp/
+data/*.xlsx
+*.tmp
