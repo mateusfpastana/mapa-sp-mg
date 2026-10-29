@@ -155,14 +155,115 @@ body {
   color: #f4f7fb;
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 0.85rem;
-  margin-top: -0.35rem;
-  font-family: "Segoe UI", system-ui, sans-serif;
+.field__hint {
+  margin: 0.15rem 0 0.35rem;
   font-size: 0.72rem;
   color: var(--muted);
+  letter-spacing: normal;
+  text-transform: none;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.35;
+}
+
+.distrito-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.15rem 0 0.25rem;
+}
+
+.distrito-selected {
+  font-size: 0.72rem;
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.linkish {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--sp);
+  font: inherit;
+  font-size: 0.78rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.distrito-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 260px;
+  overflow: auto;
+  padding: 0.45rem 0.55rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.distrito-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.distrito-check:hover {
+  background: #f3f6f4;
+}
+
+.distrito-check:has(input:checked) {
+  background: #e7f0ea;
+}
+
+.distrito-check input {
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  accent-color: var(--focus);
+  cursor: pointer;
+}
+
+.distrito-check__swatch {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  border: 1px solid #243d36;
+  flex: 0 0 auto;
+}
+
+.legend--distritos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  max-height: 140px;
+  overflow: auto;
+  padding: 0.55rem 0.65rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .legend__item {
@@ -171,46 +272,22 @@ body {
   gap: 0.35rem;
 }
 
-.legend__item::before {
-  content: "";
+.legend__swatch {
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 3px;
   border: 1px solid #243d36;
-}
-
-.legend__item--sp::before {
-  background: var(--sp-soft);
-}
-
-.legend__item--mg::before {
-  background: var(--mg-soft);
-}
-
-.legend__item--rj::before {
-  background: var(--rj-soft);
-}
-
-.legend__item--es::before {
-  background: var(--es-soft);
-}
-
-.legend__item--ba::before {
-  background: var(--ba-soft);
-}
-
-.legend__item--se::before {
-  background: var(--se-soft);
-}
-
-.legend__item--al::before {
-  background: var(--al-soft);
+  flex: 0 0 auto;
 }
 
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
+}
+
+.stat--wide {
+  grid-column: 1 / -1;
 }
 
 .stat {
@@ -390,6 +467,176 @@ body {
 
 .leaflet-container {
   font: inherit;
+}
+
+.coplacana {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.85rem 0.8rem 0.55rem;
+  background: linear-gradient(180deg, #e8f2ec 0%, #f3efe6 100%);
+  border: 1px solid #c5d9cc;
+  border-radius: 12px;
+}
+
+.coplacana__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1b5e20;
+}
+
+.seg--canais {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.seg--canais .seg__btn[data-canal="all"] {
+  grid-column: 1 / -1;
+}
+
+.seg--canais .seg__btn.is-active {
+  background: #1b5e20;
+  color: #f3fff4;
+}
+
+.pin-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.55rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink);
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #1b5e20;
+}
+
+.heat-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.heat-scale__bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #e8f5e9 0%,
+    #a5d6a7 25%,
+    #66bb6a 55%,
+    #2e7d32 80%,
+    #1b5e20 100%
+  );
+  border: 1px solid var(--line);
+}
+
+.heat-rank {
+  margin: 0;
+  padding: 0.45rem 0.55rem 0.45rem 1.4rem;
+  max-height: 160px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.heat-rank li {
+  margin: 0.2rem 0;
+}
+
+.heat-rank button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.heat-rank button:hover {
+  color: var(--sp);
+  text-decoration: underline;
+}
+
+.city-pin {
+  position: relative;
+  width: 28px;
+  height: 36px;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.city-pin--legend {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 28px;
+  transform: scale(0.9);
+  transform-origin: left center;
+}
+
+.city-pin__dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: #2e7d32;
+  border: 2px solid #f3fff4;
+  box-shadow: 0 2px 6px rgba(20, 28, 24, 0.5);
+}
+
+.city-pin__stem {
+  display: none;
+}
+
+.city-pin-tooltip {
+  background: #2e7d32;
+  color: #f3fff4;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.78rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgba(20, 28, 24, 0.25);
+}
+
+.city-pin-tooltip::before {
+  border-top-color: #2e7d32 !important;
+}
+
+.leaflet-marker-icon.city-pin {
+  background: transparent;
+  border: 0;
 }
 
 .muni-tooltip {

@@ -23,27 +23,21 @@
           </p>
         </header>
 
-        <div class="seg" role="tablist" aria-label="Filtro de estado">
-          <button class="seg__btn is-active" data-state="all" type="button">
-            Todos
-          </button>
-          <button class="seg__btn" data-state="sp" type="button">SP</button>
-          <button class="seg__btn" data-state="mg" type="button">MG</button>
-          <button class="seg__btn" data-state="rj" type="button">RJ</button>
-          <button class="seg__btn" data-state="es" type="button">ES</button>
-          <button class="seg__btn" data-state="ba" type="button">BA</button>
-          <button class="seg__btn" data-state="se" type="button">SE</button>
-          <button class="seg__btn" data-state="al" type="button">AL</button>
-        </div>
-
-        <div class="legend" aria-hidden="true">
-          <span class="legend__item legend__item--sp">São Paulo</span>
-          <span class="legend__item legend__item--mg">Minas Gerais</span>
-          <span class="legend__item legend__item--rj">Rio de Janeiro</span>
-          <span class="legend__item legend__item--es">Espírito Santo</span>
-          <span class="legend__item legend__item--ba">Bahia</span>
-          <span class="legend__item legend__item--se">Sergipe</span>
-          <span class="legend__item legend__item--al">Alagoas</span>
+        <div class="field field--states">
+          <span>Filtro de estado</span>
+          <p class="field__hint">Clique para marcar vários (ex.: SP + MG).</p>
+          <div class="seg" role="group" aria-label="Filtro de estado (múltipla escolha)">
+            <button class="seg__btn is-active" data-state="all" type="button">
+              Todos
+            </button>
+            <button class="seg__btn" data-state="sp" type="button">SP</button>
+            <button class="seg__btn" data-state="mg" type="button">MG</button>
+            <button class="seg__btn" data-state="rj" type="button">RJ</button>
+            <button class="seg__btn" data-state="es" type="button">ES</button>
+            <button class="seg__btn" data-state="ba" type="button">BA</button>
+            <button class="seg__btn" data-state="se" type="button">SE</button>
+            <button class="seg__btn" data-state="al" type="button">AL</button>
+          </div>
         </div>
 
         <div class="field">
@@ -52,18 +46,102 @@
             <button class="seg__btn is-active" data-marca="" type="button">
               Todas
             </button>
-            <button class="seg__btn" data-marca="AG" type="button">AG</button>
-            <button class="seg__btn" data-marca="AS" type="button">AS</button>
-            <button class="seg__btn" data-marca="DKB" type="button">DKB</button>
+            <button class="seg__btn" data-marca="AG" type="button" title="Agroceres">
+              AG
+            </button>
+            <button class="seg__btn" data-marca="AS" type="button" title="Agroeste">
+              AS
+            </button>
+            <button class="seg__btn" data-marca="DKB" type="button" title="Dekalb">
+              DKB
+            </button>
           </div>
         </div>
 
-        <label class="field">
+        <div class="field">
           <span>Filtro de distrito</span>
-          <select id="distrito-filter">
-            <option value="">Todos os distritos</option>
-          </select>
-        </label>
+          <p class="field__hint" id="distrito-hint">
+            Marque vários ao mesmo tempo. Sem marcação = todos.
+          </p>
+          <div class="distrito-actions">
+            <button type="button" class="linkish" id="distrito-all">
+              Marcar todos
+            </button>
+            <button type="button" class="linkish" id="distrito-none">
+              Limpar seleção
+            </button>
+            <span class="distrito-selected" id="distrito-selected" hidden></span>
+          </div>
+          <div
+            class="distrito-checklist"
+            id="distrito-filter"
+            role="group"
+            aria-label="Selecionar um ou mais distritos"
+          ></div>
+        </div>
+
+        <div class="field">
+          <span>Legenda de distritos</span>
+          <div class="legend legend--distritos" id="legend-distritos"></div>
+        </div>
+
+        <section class="coplacana" aria-labelledby="coplacana-title">
+          <h2 class="coplacana__title" id="coplacana-title">Dados Coplacana</h2>
+          <p class="field__hint">
+            Pins, vendas por filial e canais (REGIONAL) ·
+            <strong>abr/2025–mar/2026</strong>.
+          </p>
+
+          <div class="field">
+            <span>Filtro de canais</span>
+            <p class="field__hint">Clique para marcar um ou mais canais.</p>
+            <div
+              class="seg seg--canais"
+              id="canal-filter"
+              role="group"
+              aria-label="Filtro de canais Coplacana"
+            >
+              <button
+                class="seg__btn is-active"
+                type="button"
+                data-canal="all"
+              >
+                Todos
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Pins de cidades</span>
+            <p class="field__hint pin-legend">
+              <span class="city-pin city-pin--legend" aria-hidden="true"
+                ><span class="city-pin__dot"></span
+              ></span>
+              26 cidades Coplacana (SP/MG). Clique no pin para abrir.
+            </p>
+            <label class="toggle">
+              <input type="checkbox" id="pins-toggle" checked />
+              <span>Mostrar pins</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Heat map · vendas por filial</span>
+            <p class="field__hint">
+              QTD/EMB (coluna H) por filial (coluna D) — Detalhes3.
+            </p>
+            <label class="toggle">
+              <input type="checkbox" id="heat-toggle" checked />
+              <span>Mostrar heat map de vendas</span>
+            </label>
+            <div class="heat-scale" aria-hidden="true">
+              <span>menos</span>
+              <span class="heat-scale__bar"></span>
+              <span>mais</span>
+            </div>
+            <ol class="heat-rank" id="heat-rank"></ol>
+          </div>
+        </section>
 
         <div class="stats" id="stats">
           <div class="stat">
@@ -73,6 +151,10 @@
           <div class="stat">
             <span class="stat__label">Filtro</span>
             <span class="stat__value" id="stat-uf">—</span>
+          </div>
+          <div class="stat stat--wide">
+            <span class="stat__label">Volume Diagnose</span>
+            <span class="stat__value" id="stat-volume">—</span>
           </div>
         </div>
 
@@ -109,6 +191,18 @@
               <dt>Distrito</dt>
               <dd id="d-distrito">—</dd>
             </div>
+            <div>
+              <dt>Volume Diagnose</dt>
+              <dd id="d-volume">—</dd>
+            </div>
+            <div>
+              <dt>Volume AG / AS / DKB</dt>
+              <dd id="d-volume-marcas">—</dd>
+            </div>
+            <div>
+              <dt>Vendas filial (QTD/EMB)</dt>
+              <dd id="d-vendas">—</dd>
+            </div>
           </dl>
         </section>
 
@@ -120,7 +214,7 @@
             rel="noreferrer"
             >IBGE v4</a
           >
-          · distritos (coluna G) da planilha Potencial SCS Milho
+          · distritos Potencial SCS · Diagnose RP-AG · vendas Detalhes3
         </footer>
       </aside>
 
@@ -135,6 +229,7 @@
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <script src="js/app.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="js/app.js?v=coplacana"></script>
   </body>
 </html>

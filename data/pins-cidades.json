@@ -1,0 +1,33 @@
+{
+  "label": "Cidades com pin",
+  "grupo": "DADOS COPLACANA",
+  "note": "Itavepa interpretado como Itapeva",
+  "pins": [
+    { "ibge": "3538709", "nome": "Piracicaba", "uf": "SP" },
+    { "ibge": "3511508", "nome": "Cerquilho", "uf": "SP" },
+    { "ibge": "3522307", "nome": "Itapetininga", "uf": "SP" },
+    { "ibge": "3522406", "nome": "Itapeva", "uf": "SP" },
+    { "ibge": "3504503", "nome": "Avaré", "uf": "SP" },
+    { "ibge": "3553807", "nome": "Taquarituba", "uf": "SP" },
+    { "ibge": "3505302", "nome": "Barra Bonita", "uf": "SP" },
+    { "ibge": "3502804", "nome": "Araçatuba", "uf": "SP" },
+    { "ibge": "3503208", "nome": "Araraquara", "uf": "SP" },
+    { "ibge": "3503307", "nome": "Araras", "uf": "SP" },
+    { "ibge": "3504008", "nome": "Assis", "uf": "SP" },
+    { "ibge": "3507605", "nome": "Bragança Paulista", "uf": "SP" },
+    { "ibge": "3511102", "nome": "Catanduva", "uf": "SP" },
+    { "ibge": "3511706", "nome": "Charqueada", "uf": "SP" },
+    { "ibge": "3512803", "nome": "Cosmópolis", "uf": "SP" },
+    { "ibge": "3520103", "nome": "Igarapava", "uf": "SP" },
+    { "ibge": "3521408", "nome": "Iracemápolis", "uf": "SP" },
+    { "ibge": "3533403", "nome": "Nova Odessa", "uf": "SP" },
+    { "ibge": "3537305", "nome": "Penápolis", "uf": "SP" },
+    { "ibge": "3543907", "nome": "Rio Claro", "uf": "SP" },
+    { "ibge": "3546306", "nome": "Santa Cruz das Palmeiras", "uf": "SP" },
+    { "ibge": "3546405", "nome": "Santa Cruz do Rio Pardo", "uf": "SP" },
+    { "ibge": "3549805", "nome": "São José do Rio Preto", "uf": "SP" },
+    { "ibge": "3170107", "nome": "Uberaba", "uf": "MG" },
+    { "ibge": "3169604", "nome": "Tupaciguara", "uf": "MG" },
+    { "ibge": "3150703", "nome": "Pirajuba", "uf": "MG" }
+  ]
+}
