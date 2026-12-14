@@ -1,0 +1,32 @@
+---
+description: Após mudanças no dashboard SPCENTRO-AG, sincronizar docs/ e publicar no GitHub Pages
+globs: analise-spcentro-ag.html,js/analise-spcentro.js,css/analise-spcentro.css,data/spcentro-ag-analise.json,data/spcentro-distrito-comparativo.json,docs/**/*,analise-spcentro-compartilhar/**/*,scripts/**/*
+alwaysApply: false
+---
+
+# SPCENTRO-AG → GitHub Pages
+
+Após qualquer alteração significativa no dashboard SPCENTRO-AG (HTML/JS/CSS/JSON ou scripts de rebuild relacionados), publique automaticamente.
+
+## Sync obrigatório → `docs/` (fonte do Pages)
+
+1. `analise-spcentro-ag.html` → `docs/index.html` (ou a cópia de compartilhar, se for a canônica)
+2. `css/analise-spcentro.css` → `docs/css/analise-spcentro.css`
+3. `js/analise-spcentro.js` → `docs/js/analise-spcentro.js`
+4. `data/spcentro-ag-analise.json` → `docs/data/spcentro-ag-analise.json`
+5. `data/spcentro-distrito-comparativo.json` → `docs/data/spcentro-distrito-comparativo.json`
+
+Opcional: espelhar o mesmo payload em `analise-spcentro-compartilhar/` se esse pacote ainda for usado.
+
+## Commit e push
+
+- Commitar **no mínimo** o payload de `docs/` (e fontes do dashboard se também mudaram e o usuário quiser commit).
+- `git push origin main` para atualizar o GitHub Pages.
+- Informar o link público: https://mateusfpastana.github.io/mapa-sp-mg/
+
+## Nunca incluir
+
+- Segredos, `.env`, credenciais
+- Arquivos `.xlsx`
+- `data/_xlsx_diagnose/`
+- Zips/pacotes irrelevantes ou clutter não relacionado ao Pages
