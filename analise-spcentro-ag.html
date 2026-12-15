@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fechamento SPCENTRO-AG — rateio e comparativo</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="css/analise-spcentro.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__top">
+          <a class="back" href="index.html">← Mapa geral</a>
+          <p class="eyebrow">Agroceres · fechamento de distrito</p>
+        </div>
+        <h1>SPCENTRO-AG fecha. Como redistribuir?</h1>
+        <p class="lede">
+          Comparativo didático das <strong>127 cidades</strong> de
+          <strong>SPCENTRO-AG</strong>: como elas estão hoje na
+          <strong>Agroeste</strong> e na <strong>Dekalb</strong>, e como
+          ficariam entre <strong>Guaíra</strong>, <strong>Sorocabana</strong>,
+          <strong>São João da Boa Vista</strong> e <strong>Passos</strong> (AG).
+        </p>
+      </header>
+
+      <section class="kpis" id="kpis" aria-label="Resumo"></section>
+
+      <section class="scenario" aria-label="Cenário da proposta AG">
+        <div class="scenario__head">
+          <h2>Proposta de rateio AG</h2>
+          <p>
+            Escolha o cenário do terceiro mapa. No <strong>geográfico</strong>, a
+            cidade vai para a sede mais próxima:
+            <strong>Barretos</strong> (Guaíra),
+            <strong>Osvaldo Cruz</strong> (Sorocabana),
+            <strong>São João da Boa Vista</strong> e
+            <strong>Passos</strong>. O híbrido espelha a Dekalb e só puxa para
+            Passos quem tem essa sede como a mais próxima e ≤ 135 km.
+          </p>
+        </div>
+        <div class="seg" id="scenario-seg" role="tablist" aria-label="Cenário">
+          <button class="seg__btn" data-scenario="espelhoDkb" type="button">
+            Espelho Dekalb
+          </button>
+          <button
+            class="seg__btn is-active"
+            data-scenario="hibrido"
+            type="button"
+          >
+            Híbrido
+          </button>
+          <button class="seg__btn" data-scenario="geografico" type="button">
+            Geográfico (4 distritos)
+          </button>
+        </div>
+        <div class="scenario__bars" id="scenario-bars"></div>
+      </section>
+
+      <section class="maps" aria-label="Mapas comparativos">
+        <article class="map-card">
+          <header>
+            <h2>Agroeste (AS)</h2>
+            <p>Geografia atual — SP Centro ainda existe</p>
+          </header>
+          <div id="map-as" class="map" role="application"></div>
+          <ul class="legend" id="legend-as"></ul>
+        </article>
+        <article class="map-card">
+          <header>
+            <h2>Dekalb (DKB)</h2>
+            <p>SP Centro já não existe — já rateado</p>
+          </header>
+          <div id="map-dkb" class="map" role="application"></div>
+          <ul class="legend" id="legend-dkb"></ul>
+        </article>
+        <article class="map-card map-card--focus">
+          <header>
+            <h2>Proposta Agroceres (AG)</h2>
+            <p id="map-ag-sub">Cenário híbrido</p>
+          </header>
+          <div id="map-ag" class="map" role="application"></div>
+          <ul class="legend" id="legend-ag"></ul>
+        </article>
+      </section>
+
+      <section class="detail" id="detail" hidden>
+        <h2 id="detail-nome">Município</h2>
+        <dl class="detail__grid">
+          <div>
+            <dt>IBGE</dt>
+            <dd id="detail-ibge">—</dd>
+          </div>
+          <div>
+            <dt>Agroeste</dt>
+            <dd id="detail-as">—</dd>
+          </div>
+          <div>
+            <dt>Dekalb</dt>
+            <dd id="detail-dkb">—</dd>
+          </div>
+          <div>
+            <dt>Proposta AG</dt>
+            <dd id="detail-ag">—</dd>
+          </div>
+        </dl>
+        <p class="detail__km" id="detail-km"></p>
+        <p class="detail__km" id="detail-pot"></p>
+      </section>
+
+      <section class="panel panel--potencial" aria-label="Potencial de mercado">
+        <div class="panel__head">
+          <h2>Potencial e vendas Agroceres no rateio</h2>
+          <p>
+            <strong>P (Volume total)</strong> = potencial de mercado ·
+            <strong>Q (Agroceres)</strong> = quanto a Agroceres já vende nessas
+            cidades. Agregado por município (<strong>G</strong>) e safra
+            (<strong>M</strong>: Verão / Safrinha). Diagnose = canais · Arrastão =
+            agricultores. Só SPCENTRO-AG, no distrito receptor do cenário.
+          </p>
+        </div>
+        <div class="seg seg--pot" id="pot-source-seg" role="tablist" aria-label="Fonte">
+          <button class="seg__btn is-active" data-pot-source="all" type="button">
+            Canais + Agricultores
+          </button>
+          <button class="seg__btn" data-pot-source="diagnose" type="button">
+            Diagnose (canais)
+          </button>
+          <button class="seg__btn" data-pot-source="arrastao" type="button">
+            Arrastão (agricultores)
+          </button>
+        </div>
+        <div class="pot-kpis" id="pot-kpis"></div>
+        <div class="table-wrap">
+          <table class="table" id="pot-table">
+            <thead>
+              <tr>
+                <th>Distrito receptor</th>
+                <th>Cidades</th>
+                <th>Pot. Verão</th>
+                <th>Pot. Safrinha</th>
+                <th>Pot. total</th>
+                <th>AG Verão</th>
+                <th>AG Safrinha</th>
+                <th>AG total</th>
+                <th>Share AG</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="pot-dual">
+          <div>
+            <h3 class="pot-dual__title">Potencial (P) por distrito</h3>
+            <div class="scenario__bars" id="pot-bars"></div>
+          </div>
+          <div>
+            <h3 class="pot-dual__title">Vendas Agroceres (Q) por distrito</h3>
+            <div class="scenario__bars" id="ag-bars"></div>
+          </div>
+        </div>
+        <p class="hint" id="pot-hint"></p>
+      </section>
+
+      <section class="panel panel--cmp" aria-label="Comparativo de abrangência">
+        <div class="panel__head">
+          <h2>Abrangência completa por marca</h2>
+          <p>
+            Sem alterar as análises acima: para o cenário selecionado, compare
+            <strong>todas</strong> as cidades de cada distrito em
+            <strong>Agroeste (AS)</strong>, <strong>Agroceres proposto (AG)</strong>
+            — base atual + cidades do SPCENTRO recebidas — e
+            <strong>Dekalb (DKB)</strong>.
+          </p>
+        </div>
+        <div class="seg" id="cmp-district-seg" role="tablist" aria-label="Distrito">
+          <button class="seg__btn is-active" data-cmp-district="GUAIRA" type="button">
+            Guaíra
+          </button>
+          <button class="seg__btn" data-cmp-district="SOROCABANA" type="button">
+            Sorocabana
+          </button>
+          <button class="seg__btn" data-cmp-district="S_JOAO" type="button">
+            S. João B. Vista
+          </button>
+          <button class="seg__btn" data-cmp-district="PASSOS" type="button">
+            Passos
+          </button>
+        </div>
+        <div class="pot-kpis" id="cmp-kpis"></div>
+        <section class="maps maps--cmp" aria-label="Mapas de abrangência">
+          <article class="map-card">
+            <header>
+              <h2 id="cmp-as-title">Agroeste (AS)</h2>
+              <p id="cmp-as-sub">Abrangência atual</p>
+            </header>
+            <div id="map-cmp-as" class="map" role="application"></div>
+            <ul class="legend" id="legend-cmp-as"></ul>
+          </article>
+          <article class="map-card map-card--focus">
+            <header>
+              <h2 id="cmp-ag-title">Agroceres proposto (AG)</h2>
+              <p id="cmp-ag-sub">Base + SPCENTRO no cenário</p>
+            </header>
+            <div id="map-cmp-ag" class="map" role="application"></div>
+            <ul class="legend" id="legend-cmp-ag"></ul>
+          </article>
+          <article class="map-card">
+            <header>
+              <h2 id="cmp-dkb-title">Dekalb (DKB)</h2>
+              <p id="cmp-dkb-sub">Abrangência atual</p>
+            </header>
+            <div id="map-cmp-dkb" class="map" role="application"></div>
+            <ul class="legend" id="legend-cmp-dkb"></ul>
+          </article>
+        </section>
+        <div class="panel__head" style="margin-top: 0.85rem">
+          <h2 style="font-size: 1rem">Cidades do SPCENTRO que entram neste distrito</h2>
+          <p id="cmp-incoming-hint">Lista das cidades recebidas no cenário atual.</p>
+        </div>
+        <div class="table-wrap" style="max-height: 260px">
+          <table class="table" id="cmp-incoming-table">
+            <thead>
+              <tr>
+                <th>Município</th>
+                <th>IBGE</th>
+                <th>Já estava no AG?</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head panel__head--row">
+          <div>
+            <h2>Lista de municípios</h2>
+            <p>Filtre por distrito em cada marca ou pela proposta.</p>
+          </div>
+          <div class="filters">
+            <label>
+              Busca
+              <input id="search" type="search" placeholder="Nome ou IBGE…" />
+            </label>
+            <label>
+              AS
+              <select id="filter-as">
+                <option value="">Todos</option>
+              </select>
+            </label>
+            <label>
+              DKB
+              <select id="filter-dkb">
+                <option value="">Todos</option>
+              </select>
+            </label>
+            <label>
+              Proposta AG
+              <select id="filter-ag">
+                <option value="">Todos</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table table--mun" id="mun-table">
+            <thead>
+              <tr>
+                <th>Município</th>
+                <th>AS</th>
+                <th>DKB</th>
+                <th>Proposta AG</th>
+                <th>Pot. total</th>
+                <th>AG total</th>
+                <th>Share AG</th>
+                <th>km Passos</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint" id="mun-count"></p>
+      </section>
+
+      <footer class="foot">
+        Fonte: <code>distrito-municipios.json</code> (planilha Potencial SCS
+        Milho × malha IBGE) ·
+        <a href="index.html">mapa geral</a>
+      </footer>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/analise-spcentro.js"></script>
+  </body>
+</html>

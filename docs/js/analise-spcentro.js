@@ -1,6 +1,6 @@
 const SCENARIO_LABEL = {
   espelhoDkb: "Espelho Dekalb",
-  hibrido: "Híbrido (sugerido)",
+  hibrido: "Híbrido",
   geografico: "Geográfico (4 distritos)",
 };
 
